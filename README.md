@@ -111,7 +111,7 @@ The website policy describes the current static site, GitHub Pages hosting, exte
 
 ### Recovery Unit
 
-Recovery Unit is presented as an early development showcase, with a short overview, separate descriptions of what the screenshots show and the planned gameplay, and seven original development captures. It explicitly states that the game is a long way from complete and has no release date.
+Recovery Unit is presented as an early development showcase with a crew-and-train hero, two brief development notes, and seven original development captures. The gallery starts with the research compound and opens the full-size images in a lightbox. Follow Progress links to the Qubicode Discord.
 
 Its local styles and script provide responsive navigation and a screenshot gallery with keyboard controls and a native enlarged-image dialog. The page has no decorative atmosphere effects or promotional art download. The screenshots in images/captured/ remain unchanged; The homepage uses the original desert apocalypse screenshot at `images/captured/buried-city.jpg`; historical proposals are retained separately.
 
@@ -162,6 +162,5 @@ Before uploading, make sure file names and folder names match the references in 
 
 ## SIX featured project
 
-The homepage features SIX above the game grid, with the supplied cover at Images/six-cover.png and logo at Images/six-logo.png. The cover fills the card on desktop and mobile, and the logo replaces the text wordmark while retaining an accessible SIX heading. The compact SIX card describes the game concept as in development and links to its game page at https://qubicode.itch.io/six. A companion blue card links to the official 2026 Unity Game Jam and shows its Lucky Number theme and November 5–14 dates. The cards sit side by side on desktop and stack on mobile; borders, glows, and decorations use CSS, with no new generated imagery. It does not imply a playable release. Ten projects are represented: this feature and nine grid entries.
+The homepage hero features SIX and the 2026 Unity Game Jam in a single card beneath the social links. The SIX panel uses the supplied cover at `Images/six-cover.png` and logo at `Images/six-logo.png`. The entire card links to the SIX page on itch.io.
 
-Recovery Unit now has a crew-and-train screenshot immediately after the introduction. It opens the existing screenshot viewer and retains the original image and work-in-progress caption.

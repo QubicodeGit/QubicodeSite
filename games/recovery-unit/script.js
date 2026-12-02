@@ -7,6 +7,17 @@
 
   const navToggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".site-nav");
+  const navLinks = [...nav.querySelectorAll("a")];
+  function updateCurrentNavigation() {
+    const current = navLinks.find(link => link.hash === location.hash) ?? navLinks[0];
+    navLinks.forEach(link => {
+      if (link === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  updateCurrentNavigation();
+  window.addEventListener("hashchange", updateCurrentNavigation);
+
   function closeNavigation() {
     nav.classList.remove("open");
     navToggle.setAttribute("aria-expanded", "false");
@@ -18,7 +29,7 @@
     navToggle.setAttribute("aria-expanded", String(open));
     navToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
   });
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeNavigation));
+  navLinks.forEach(link => link.addEventListener("click", closeNavigation));
   document.addEventListener("click", event => {
     if (!event.target.closest(".site-header")) closeNavigation();
   });
@@ -28,7 +39,7 @@
       navToggle.focus();
     }
   });
-  window.matchMedia("(min-width: 821px)").addEventListener("change", event => {
+  window.matchMedia("(min-width: 721px)").addEventListener("change", event => {
     if (event.matches) closeNavigation();
   });
 
@@ -38,15 +49,18 @@
     { file: "relay-console", label: "Relay terminal", alt: "A green WRC radio relay terminal requesting a keycard scan", width: 1584, height: 891 },
     { file: "storm-approach", label: "Storm environment", alt: "A pistol held toward an industrial building in an orange dust storm", width: 1586, height: 892 },
     { file: "buried-city", label: "Buried settlement", alt: "A ruined settlement disappearing into desert dust", width: 1582, height: 890 },
-    { file: "desert-railway", label: "Desert railway", alt: "A railway curving toward a distant tower in a sand-covered landscape", width: 1520, height: 855 },
-    { file: "crew-train", label: "Crew and train", alt: "Three teammates beside the armored train in the rain", width: 1516, height: 853 }
+    { file: "crew-train", label: "Crew and train", alt: "Three teammates beside the armored train in the rain", width: 1516, height: 853 },
+    { file: "desert-railway", label: "Desert railway", alt: "A railway curving toward a distant tower in a sand-covered landscape", width: 1520, height: 855 }
   ];
   const source = shot => `images/captured/${shot.file}.jpg`;
   const normalize = index => (index + shots.length) % shots.length;
-  const count = index => `${String(index + 1).padStart(2, "0")} / ${String(shots.length).padStart(2, "0")}`;
   const galleryImage = document.querySelector("#gallery-image");
   const galleryOpen = document.querySelector(".gallery-open");
-  const thumbs = [...document.querySelectorAll(".gallery-thumb")];
+  const galleryCount = document.querySelector("#gallery-count");
+  const galleryCaption = document.querySelector("#gallery-caption");
+  const paddedCount = String(shots.length).padStart(2, "0");
+  const thumbStrip = document.querySelector(".gallery-thumbs");
+  const thumbs = [...thumbStrip.querySelectorAll(".gallery-thumb")];
   let selectedShot = 0;
   function setImage(image, shot) {
     image.src = source(shot);
@@ -60,13 +74,18 @@
     setImage(galleryImage, shot);
     galleryOpen.href = source(shot);
     galleryOpen.setAttribute("aria-label", `Enlarge screenshot: ${shot.label}`);
-    document.querySelector("#gallery-count").textContent = count(selectedShot);
-    document.querySelector("#gallery-caption").textContent = shot.label;
+    galleryCount.textContent = `${String(selectedShot + 1).padStart(2, "0")} / ${paddedCount}`;
+    galleryCaption.textContent = shot.label;
     thumbs.forEach((thumb, position) => {
       thumb.classList.toggle("selected", position === selectedShot);
       if (position === selectedShot) thumb.setAttribute("aria-current", "true");
       else thumb.removeAttribute("aria-current");
     });
+    const activeThumb = thumbs[selectedShot].getBoundingClientRect();
+    const visibleStrip = thumbStrip.getBoundingClientRect();
+    const overflowLeft = Math.min(0, activeThumb.left - visibleStrip.left);
+    const overflowRight = Math.max(0, activeThumb.right - visibleStrip.right);
+    if (overflowLeft || overflowRight) thumbStrip.scrollBy({ left: overflowLeft + overflowRight });
   }
   const isPlainClick = event => !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0;
   thumbs.forEach((thumb, index) => thumb.addEventListener("click", event => {
@@ -81,7 +100,6 @@
     const next = event.key === "Home" ? 0 : event.key === "End" ? shots.length - 1 : selectedShot + (event.key === "ArrowRight" ? 1 : -1);
     selectShot(next);
     thumbs[selectedShot].focus({ preventScroll: true });
-    thumbs[selectedShot].scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
   });
 
   const lightbox = document.querySelector(".lightbox");
@@ -93,7 +111,7 @@
     const shot = shots[expandedShot];
     setImage(lightbox.querySelector(".lightbox-image"), shot);
     lightbox.querySelector("#lightbox-caption").textContent = shot.label;
-    lightbox.querySelector("#lightbox-count").textContent = count(expandedShot);
+    lightbox.querySelector("#lightbox-count").textContent = `${expandedShot + 1} / ${shots.length}`;
     lightbox.querySelector(".lightbox-download").href = source(shot);
   }
   function openExpanded(event, index) {

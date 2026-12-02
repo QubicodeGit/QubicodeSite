@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101713">
+  <meta name="theme-color" content="#0b1411">
   <meta name="description" content="Recovery Unit is an early co-op survival project for PC. Screenshots of the current build and a look at the plans.">
   <meta property="og:title" content="Recovery Unit — Development showcase">
   <meta property="og:description" content="An early look at Recovery Unit: current screenshots and plans for a cooperative survival game.">
@@ -12,65 +12,131 @@
   <link rel="icon" href="../../Images/qubicodeLogo.svg" type="image/svg+xml">
   <link rel="preload" href="images/captured/crew-train.jpg" as="image">
   <title>Recovery Unit — Development showcase</title>
-  <link rel="stylesheet" href="styles.css?v=20261107-showcase">
-  <script src="script.js?v=20261113-gallery-start" defer></script>
+  <link rel="stylesheet" href="styles.css?v=development-details">
+  <script src="script.js?v=development-details" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6m-9 0h9v9"/></symbol>
     <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
     <symbol id="icon-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5M12 12 3 7m9 5v10"/></symbol>
     <symbol id="icon-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8Zm0 4 10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 16v5h18v-5"/></symbol>
+    <clipPath id="hero-frame" clipPathUnits="objectBoundingBox"><path d="M .224 0 H .958 Q 1 0 1 .085 V .915 Q 1 1 .958 1 H .049 Q -.005 1 .014 .915 L .166 .09 Q .183 0 .224 0 Z"/></clipPath>
   </svg>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Recovery Unit home"><span class="unit-mark" aria-hidden="true">R<span>U</span></span><span>RECOVERY<br>UNIT</span></a>
-    <a class="studio-link" href="../../index.html#games"><svg aria-hidden="true"><use href="#icon-cube"/></svg><span>Qubicode<small>All our games</small></span></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
-    <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-      <a href="#plans">The plan</a><a href="#field-records">Screenshots</a><a class="nav-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
-    </nav>
+    <div class="header-inner wide-shell">
+      <a class="brand" href="#top" aria-label="Recovery Unit home"><span class="unit-mark" aria-hidden="true">RU</span><span>Recovery<br>Unit</span></a>
+      <a class="studio-link" href="../../index.html#games"><svg aria-hidden="true"><use href="#icon-cube"/></svg><span>Qubicode<small>Studios</small></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#top" aria-current="location">Progress</a>
+        <a href="#field-records">Screenshots</a>
+        <a href="#plans">About the Game <svg aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
+      </nav>
+    </div>
   </header>
   <main id="main">
-    <section class="project-intro shell" id="top" aria-labelledby="game-title">
-      <p class="eyebrow">PC · Early development</p>
-      <h1 id="game-title">Recovery Unit</h1>
-      <p class="intro-lead">A co-op survival game about a team of scientists travelling by train in search of a cure.</p>
-      <p>We're still early in development, and the game is a long way from complete. This page is a small look at what we've been working on and where we want to take it.</p>
-      <a class="text-link" href="#field-records">Browse the screenshots ↓</a>
+    <section class="project-hero" id="top" aria-labelledby="game-title">
+      <svg class="hero-trace" viewBox="0 0 965 282" preserveAspectRatio="none" aria-hidden="true"><path d="M0 121 23 75Q30 60 46 60H199M208 30h6q10 0 14 9M401 138h23q17 0 29-20L526 16"/></svg>
+      <div class="project-intro">
+        <p class="eyebrow">PC · Early development</p>
+        <h1 id="game-title">Recovery Unit</h1>
+        <p class="intro-lead">A co-op survival game about a team of scientists travelling by train in search of a cure.</p>
+        <p class="intro-detail">We&rsquo;re still early in development, and the game is a long way from complete. This page is a small look at what we&rsquo;ve been working on and where we want to take it.</p>
+        <a class="detail-link" href="#field-records">Browse the screenshots <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="project-preview">
+        <a class="preview-open open-shot" href="images/captured/crew-train.jpg" data-shot="5" aria-label="Enlarge the crew and train screenshot">
+          <img src="images/captured/crew-train.jpg" width="1516" height="853" alt="Three Recovery Unit crew members beside their armored train in a rainy forest" fetchpriority="high" decoding="async">
+          <span class="gallery-expand" aria-hidden="true"><svg><use href="#icon-expand"/></svg></span>
+        </a>
+        <figcaption><span>The crew and their train</span><span>In-game screenshot · Work in progress</span></figcaption>
+      </figure>
     </section>
-    <figure class="project-preview shell">
-      <a class="open-shot" href="images/captured/crew-train.jpg" data-shot="6" aria-label="Enlarge the crew and train screenshot">
-        <img src="images/captured/crew-train.jpg" width="1516" height="853" alt="Three Recovery Unit crew members beside their armored train in a rainy forest" fetchpriority="high" decoding="async">
-        <span class="gallery-expand">View full frame <svg aria-hidden="true"><use href="#icon-expand"/></svg></span>
-      </a>
-      <figcaption>The crew and their train <span>In-game screenshot · Work in progress</span></figcaption>
-    </figure>
     <section class="project-notes shell" aria-label="Development overview">
-      <article><p class="eyebrow">In the current build</p><h2>What we can show</h2><p>The screenshots below show our crew characters and train, forest and desert environments, a research compound, and a relay terminal. These are work-in-progress captures; they don't represent a finished game.</p></article>
-      <article id="plans"><p class="eyebrow">Planned direction</p><h2>Where we're heading</h2><p>The idea is for up to four players to use the train as a shared base, head out on missions, and bring back supplies and biological samples to research a cure.</p><p>Equipment preparation, recovery objectives, and research aboard the train are part of that plan. There's still a lot to build and test, and the details may change.</p></article>
+      <article class="project-note">
+        <span class="section-icon" aria-hidden="true"><svg><use href="#icon-layers"/></svg></span>
+        <div>
+          <p class="eyebrow">In the current build</p>
+          <h2>What we can show</h2>
+          <p>The screenshots below show our crew characters and train, forest and desert environments, a research compound, and a relay terminal. These are work-in-progress captures; they don&rsquo;t represent a finished game.</p>
+        </div>
+      </article>
+      <article class="project-note" id="plans">
+        <span class="section-icon" aria-hidden="true"><svg><use href="#icon-target"/></svg></span>
+        <div>
+          <p class="eyebrow">Planned direction</p>
+          <h2>Where we&rsquo;re heading</h2>
+          <p>The idea is for up to four players to use the train as a shared base, head out on missions, and bring back supplies and biological samples to research a cure.</p>
+          <p>Equipment preparation, recovery objectives, and research aboard the train are part of that plan. There&rsquo;s still a lot to build and test, and the details may change.</p>
+        </div>
+      </article>
     </section>
-    <section class="gallery-section section shell" id="field-records" aria-labelledby="gallery-title">
-      <div class="section-marker"><span>SCREENSHOTS</span><span class="marker-line"></span><span>WORK IN PROGRESS</span></div>
-      <div class="section-heading reveal"><div><p class="eyebrow">From the current build</p><h2 id="gallery-title">Development screenshots</h2></div><p>Seven captures of the environments, characters, and props so far.<br>Select a frame to take a closer look.</p></div>
-      <div class="gallery-viewer reveal" aria-label="Recovery Unit screenshot gallery">
-        <a class="gallery-open" href="images/captured/research-compound.jpg" aria-label="Enlarge screenshot: The research compound"><img src="images/captured/research-compound.jpg" width="1584" height="891" alt="An armored scientist outside the A1 research compound" loading="lazy" decoding="async" id="gallery-image"><span class="gallery-expand">View full frame <svg aria-hidden="true"><use href="#icon-expand"/></svg></span></a>
-        <div class="gallery-bar"><div><span id="gallery-count">01 / 07</span><p id="gallery-caption" role="status" aria-live="polite">The research compound</p></div><div class="gallery-controls"><button type="button" class="gallery-step previous" data-direction="-1" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></button><button type="button" class="gallery-step" data-direction="1" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></button></div></div>
-        <div class="gallery-thumbs" aria-label="Choose a screenshot">
-          <a href="images/captured/research-compound.jpg" class="gallery-thumb selected" aria-current="true" data-shot="0" aria-label="Show screenshot: The research compound"><img src="images/captured/research-compound.jpg" width="1584" height="891" alt="" loading="lazy"><span>01</span></a>
-          <a href="images/captured/ash-forest.jpg" class="gallery-thumb" data-shot="1" aria-label="Show screenshot: Forest environment"><img src="images/captured/ash-forest.jpg" width="1580" height="889" alt="" loading="lazy"><span>02</span></a>
-          <a href="images/captured/relay-console.jpg" class="gallery-thumb" data-shot="2" aria-label="Show screenshot: Relay terminal"><img src="images/captured/relay-console.jpg" width="1584" height="891" alt="" loading="lazy"><span>03</span></a>
-          <a href="images/captured/storm-approach.jpg" class="gallery-thumb" data-shot="3" aria-label="Show screenshot: Storm environment"><img src="images/captured/storm-approach.jpg" width="1586" height="892" alt="" loading="lazy"><span>04</span></a>
-          <a href="images/captured/buried-city.jpg" class="gallery-thumb" data-shot="4" aria-label="Show screenshot: Buried settlement"><img src="images/captured/buried-city.jpg" width="1582" height="890" alt="" loading="lazy"><span>05</span></a>
-          <a href="images/captured/desert-railway.jpg" class="gallery-thumb" data-shot="5" aria-label="Show screenshot: Desert railway"><img src="images/captured/desert-railway.jpg" width="1520" height="855" alt="" loading="lazy"><span>06</span></a>
-          <a href="images/captured/crew-train.jpg" class="gallery-thumb" data-shot="6" aria-label="Show screenshot: Crew and train"><img src="images/captured/crew-train.jpg" width="1516" height="853" alt="" loading="lazy"><span>07</span></a>
+    <section class="gallery-section wide-shell" id="field-records" aria-labelledby="gallery-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">From the current build</p><h2 id="gallery-title">Development screenshots</h2></div>
+        <div class="gallery-intro">
+          <p class="gallery-label">Screenshots · Work in progress</p>
+          <p>Seven captures of the environments, characters, and props so far.<br>Select a frame to take a closer look.</p>
+        </div>
+      </div>
+      <div class="gallery-viewer" role="group" aria-label="Recovery Unit screenshot gallery">
+        <div class="gallery-stage">
+          <a class="gallery-open" href="images/captured/research-compound.jpg" aria-label="Enlarge screenshot: The research compound">
+            <img src="images/captured/research-compound.jpg" width="1584" height="891" alt="An armored scientist outside the A1 research compound" loading="lazy" decoding="async" id="gallery-image">
+            <span class="gallery-expand" aria-hidden="true"><svg><use href="#icon-expand"/></svg></span>
+          </a>
+          <button type="button" class="gallery-step previous" data-direction="-1" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+          <button type="button" class="gallery-step next" data-direction="1" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+        </div>
+        <p class="gallery-meta" role="status" aria-atomic="true"><span id="gallery-count">01 / 07</span><span id="gallery-caption">The research compound</span></p>
+        <div class="gallery-thumbs" role="group" aria-label="Choose a screenshot">
+          <a href="images/captured/research-compound.jpg" class="gallery-thumb selected" aria-current="true" aria-label="Show screenshot: The research compound"><img src="images/captured/research-compound.jpg" width="1584" height="891" alt="" loading="lazy"></a>
+          <a href="images/captured/ash-forest.jpg" class="gallery-thumb" aria-label="Show screenshot: Forest environment"><img src="images/captured/ash-forest.jpg" width="1580" height="889" alt="" loading="lazy"></a>
+          <a href="images/captured/relay-console.jpg" class="gallery-thumb" aria-label="Show screenshot: Relay terminal"><img src="images/captured/relay-console.jpg" width="1584" height="891" alt="" loading="lazy"></a>
+          <a href="images/captured/storm-approach.jpg" class="gallery-thumb" aria-label="Show screenshot: Storm environment"><img src="images/captured/storm-approach.jpg" width="1586" height="892" alt="" loading="lazy"></a>
+          <a href="images/captured/buried-city.jpg" class="gallery-thumb" aria-label="Show screenshot: Buried settlement"><img src="images/captured/buried-city.jpg" width="1582" height="890" alt="" loading="lazy"></a>
+          <a href="images/captured/crew-train.jpg" class="gallery-thumb" aria-label="Show screenshot: Crew and train"><img src="images/captured/crew-train.jpg" width="1516" height="853" alt="" loading="lazy"></a>
+          <a href="images/captured/desert-railway.jpg" class="gallery-thumb" aria-label="Show screenshot: Desert railway"><img src="images/captured/desert-railway.jpg" width="1520" height="855" alt="" loading="lazy"></a>
         </div>
       </div>
     </section>
 
-    <section class="project-contact shell" id="contact"><h2>Follow the development</h2><p>No release date has been set. We'll share more as the project develops.</p><a class="text-link" href="mailto:qubicode.team@gmail.com">qubicode.team@gmail.com ↗</a></section>
+    <section class="project-contact wide-shell" id="contact" aria-labelledby="contact-title">
+      <span class="section-icon" aria-hidden="true"><svg><use href="#icon-upload"/></svg></span>
+      <div>
+        <h2 id="contact-title">Follow the development</h2>
+        <p>No release date has been set. We&rsquo;ll share more as the project develops.</p>
+        <a class="detail-link" href="mailto:qubicode.team@gmail.com">qubicode.team@gmail.com <svg aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
+      </div>
+      <a class="progress-link" href="https://discord.gg/2PjpjMRh5N" target="_blank" rel="noopener" aria-label="Follow Progress on Discord">Follow Progress <svg aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
+    </section>
   </main>
-  <footer class="site-footer shell"><a href="../../index.html#games" class="footer-studio"><svg aria-hidden="true"><use href="#icon-cube"/></svg> QUBICODE</a><p>© <span id="year">2026</span> Qubicode. All rights reserved.</p><a href="privacy/index.html">Privacy policy</a><a href="#top">Back to top ↑</a></footer>
-  <dialog class="lightbox" aria-labelledby="lightbox-caption"><div class="lightbox-toolbar"><span id="lightbox-count">1 / 7</span><div><a class="lightbox-download" href="images/captured/research-compound.jpg" download>Original image ↓</a><button type="button" class="lightbox-close" aria-label="Close screenshot"><svg aria-hidden="true"><use href="#icon-cross"/></svg></button></div></div><div class="lightbox-stage"><button type="button" class="lightbox-prev previous" aria-label="Previous enlarged screenshot"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></button><img class="lightbox-image" src="images/captured/research-compound.jpg" width="1584" height="891" alt="Research compound"><button type="button" class="lightbox-next" aria-label="Next enlarged screenshot"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></button></div><p id="lightbox-caption">The research compound</p></dialog>
+  <footer class="site-footer shell">
+    <a href="../../index.html#games" class="footer-studio"><svg aria-hidden="true"><use href="#icon-cube"/></svg> Qubicode</a>
+    <p>© <span id="year">2026</span> Qubicode. All rights reserved.</p>
+    <a href="privacy/index.html">Privacy policy</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  <dialog class="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-toolbar">
+      <span id="lightbox-count">1 / 7</span>
+      <div>
+        <a class="lightbox-download" href="images/captured/research-compound.jpg" download>Original image ↓</a>
+        <button type="button" class="lightbox-close" aria-label="Close screenshot"><svg aria-hidden="true"><use href="#icon-cross"/></svg></button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-prev previous" aria-label="Previous enlarged screenshot"><svg aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+      <img class="lightbox-image" src="images/captured/research-compound.jpg" width="1584" height="891" alt="Research compound">
+      <button type="button" class="lightbox-next" aria-label="Next enlarged screenshot"><svg aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+    </div>
+    <p id="lightbox-caption">The research compound</p>
+  </dialog>
 </body>
 </html>
