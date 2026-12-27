@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="oak" x2="0.2" y2="1">
+      <stop stop-color="#ffe89c"/><stop offset=".48" stop-color="#f8a830"/><stop offset="1" stop-color="#a63907"/>
+    </linearGradient>
+    <linearGradient id="lacquer" x2="0.2" y2="1">
+      <stop stop-color="#ff6353"/><stop offset=".44" stop-color="#ff2826"/><stop offset="1" stop-color="#cf1011"/>
+    </linearGradient>
+    <radialGradient id="cream"><stop stop-color="#fffae7"/><stop offset="1" stop-color="#ffe2ac"/></radialGradient>
+  </defs>
+  <circle cx="80" cy="84" r="73" fill="#6d290d" stroke="#291328" stroke-width="6"/>
+  <path d="M37 124v17m26-16v27m31-21v23m27-36v24" stroke="#44170e" stroke-width="5"/>
+  <circle cx="80" cy="75" r="72" fill="url(#oak)" stroke="#291328" stroke-width="6"/>
+  <circle cx="80" cy="75" r="65" fill="url(#lacquer)" stroke="#8b270c" stroke-width="3"/>
+  <circle cx="80" cy="75" r="51" fill="url(#cream)" stroke="#b62913" stroke-width="2"/>
+  <circle cx="80" cy="75" r="37" fill="url(#lacquer)"/>
+  <circle cx="80" cy="75" r="23" fill="url(#cream)"/>
+  <circle cx="80" cy="75" r="12" fill="url(#lacquer)"/>
+  <g stroke="#fff9d6" fill="none" stroke-linecap="round">
+    <path d="M32 40a60 60 0 0 1 43-25M88 15l6 1" stroke-width="5" opacity=".8"/>
+    <path d="M52 59q9-14 26-16" stroke-width="3" opacity=".65"/>
+  </g>
+  <path d="M23 95Q69 146 136 89a59 59 0 0 1-113 6" fill="#91290a" opacity=".15"/>
+</svg>

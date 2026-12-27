@@ -1,114 +1,258 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#a24a09">
-  <meta name="description" content="Discover Gun Pop: a one-tap mobile arcade shooter with 10 progression guns, hundreds of skins, 16 prop themes, and 33 wooden bosses. Watch real gameplay and explore the current build.">
-  <title>Gun Pop — One tap. Big chaos.</title>
-  <link rel="icon" href="images/game/icon.webp" type="image/webp">
-  <link rel="preload" href="fonts/Bungee-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="fonts/Nunito-Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="showcase.css">
-  <link rel="stylesheet" href="playful.css">
-  <script src="showcase-data.js" defer></script>
-  <script src="script.js" defer></script>
-  <script src="playful.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gun Pop — Tap. Flip. Pop! | Qubicode Games</title>
+  <meta name="description" content="Tap to flip. Tap again to fire. Watch Gun Pop in action, try a trick shot and play the one-tap arcade game free on Android.">
+  <meta name="theme-color" content="#081b3d">
+  <link rel="canonical" href="https://qubicodegit.github.io/QubicodeSite/games/gun-pop/index.html">
+  <meta property="og:url" content="https://qubicodegit.github.io/QubicodeSite/games/gun-pop/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gun Pop — Tap. Flip. Pop!">
+  <meta property="og:description" content="How long can you keep the streak going? Play Gun Pop free on Android.">
+  <meta property="og:image" content="https://qubicodegit.github.io/QubicodeSite/games/gun-pop/images/arcade/gun-pop.jpg">
+  <meta property="og:image:alt" content="Gun Pop's silver popper splitting a wooden bullseye">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/arcade/favicon.png">
+  <link rel="apple-touch-icon" href="images/arcade/app-icon.webp">
+  <link rel="preload" href="fonts/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="arcade.css">
+  <script defer src="arcade.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
-    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5M12 12 3 7m9 5v10"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8V4Z"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m14 2-11 12h8l-1 8 11-13h-8l1-7Z"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
-  </defs></svg>
-
-  <header class="site-header">
-    <a class="studio-link" href="../../index.html#games" aria-label="Back to Qubicode games"><svg aria-hidden="true"><use href="#i-cube"/></svg><span>Qubicode<small>Back to our games</small></span></a>
-    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
-    <nav class="site-nav" id="site-nav" aria-label="Explore Gun Pop"><a href="#gameplay">Gameplay</a><a href="#arsenal">Arsenal</a><a href="#bosses">Bosses</a><a href="#worlds">Worlds</a><a href="#overview">Game overview</a><a class="nav-gallery" href="#gallery">Gallery <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></nav>
+<body id="top">
+  <a class="skip" href="#main">Skip to game</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="prize" viewBox="0 0 64 64">
+      <path d="M32 5 41 22 60 25 46 39 49 58 32 49 15 58 18 39 4 25 23 22Z" stroke="#29162a" stroke-width="7" stroke-linejoin="round" fill="#e5720c"/>
+      <path d="M32 5 41 22 60 25 46 38 49 54 32 45 15 54 18 38 4 25 23 22Z" stroke="#ffce1d" stroke-width="2" stroke-linejoin="round" fill="#ffc216"/>
+      <path d="M32 6 41 23 57 25 47 33 31 30 18 37 6 25 23 23Z" fill="#fff16a"/>
+      <path d="M17 27 26 25 31 15" fill="none" stroke="#fffde1" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 3-1.7l13 8a2 2 0 0 1 0 3.4l-13 8A2 2 0 0 1 5 20Z"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12M6 9l6 6 6-6M3 16v4h18v-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../index.html#home" aria-label="Qubicode home"><img src="images/arcade/cube.webp" width="46" height="46" alt="">Qubicode</a>
+      <nav id="site-nav" aria-label="Explore Gun Pop">
+        <a href="#overview">Home</a>
+        <a href="#gameplay">Gameplay</a>
+        <a href="#trick-shot">Trick shot</a>
+      </nav>
+      <a class="key gold" href="https://play.google.com/store/apps/details?id=com.qubicode.gunpop"><svg class="icon" aria-hidden="true"><use href="#down"/></svg> Play free</a>
+      <button class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero wood-scene" id="top" aria-labelledby="hero-title">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-layout section-inner">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> A Qubicode original · Seeking publisher</p>
-          <img class="hero-logo" src="images/game/logo.webp" width="1100" height="921" alt="Gun Pop" fetchpriority="high" decoding="async">
-          <h1 id="hero-title">One tap.<br><span>Big chaos.</span></h1>
-          <p class="hero-description">Launch a spinning gun. Line up the perfect shot.<br class="desktop-break"> Smash your way through colorful worlds and a cast of wooden troublemakers.</p>
-          <div class="hero-actions"><a class="game-button green-button watch-gameplay" href="#gameplay-video"><svg aria-hidden="true"><use href="#i-play"/></svg> Watch the showcase</a><a class="hero-secondary" href="#arsenal">Find your popper <span aria-hidden="true">↓</span></a></div>
-          <p class="platform-note">iOS &amp; Android <span>•</span> Portrait arcade <span>•</span> One tap</p>
-        </div>
-        <div class="hero-stage">
-          <img class="hero-boss" src="images/showcase/boss-dragon_driftwood.webp" width="800" height="800" alt="" aria-hidden="true" decoding="async">
-          <img class="hero-gun" src="images/showcase/pistol_d_encore_eclipse_masquerade.webp" width="512" height="512" alt="" aria-hidden="true" decoding="async">
-          <span class="hero-spark spark-one" aria-hidden="true">✦</span><span class="hero-spark spark-two" aria-hidden="true">✦</span>
-          <figure class="gameplay-player" id="gameplay-video">
-            <div class="player-label"><span class="record-dot" aria-hidden="true"></span> Gameplay showcase</div>
-            <div class="video-bezel"><video width="720" height="1280" controls playsinline preload="metadata" poster="images/gameplay-poster.webp" aria-label="Gun Pop gameplay showcase featuring different guns, skins, worlds, props, and bosses"><source src="media/gun-pop-showcase.mp4" type="video/mp4">Your browser does not support this video. <a href="media/gun-pop-showcase.mp4">Watch the Gun Pop showcase</a>.</video></div>
-            <figcaption>46 seconds · 8 guns · 6 worlds · 3 bosses</figcaption>
-          </figure>
-        </div>
-      </div>
-      <div class="hero-footer" aria-hidden="true"><span>Launch.</span><i>✦</i><span>Time it.</span><i>✦</i><span>Pop off.</span></div>
-    </section>
-
-    <section class="build-facts dark-wood" aria-label="Inside the current build"><div class="section-inner fact-row"><div><strong>10</strong><span>Progression guns</span></div><div><strong>490</strong><span>Gun looks, including defaults</span></div><div><strong>33</strong><span>Boss characters</span></div><div><strong>16</strong><span>Themed prop families</span></div></div></section>
-
-    <section class="gameplay-section dark-wood" id="gameplay" aria-labelledby="gameplay-title"><div class="section-inner">
-      <div class="section-heading heading-split"><div><p class="eyebrow">Easy to learn. Plenty to master.</p><h2 id="gameplay-title">Timing is<br><span>everything.</span></h2></div><p>One input does it all. Clear the targets before your gun falls or your magazine runs dry, then take your streak into the next round.</p></div>
-      <div class="play-steps"><article><span class="step-number">01</span><div><h3>Launch</h3><p>Tap to throw your gun into the air. Watch it tumble and follow the barrel.</p></div><svg aria-hidden="true"><use href="#i-arrow"/></svg></article><article><span class="step-number">02</span><div><h3>Line it up</h3><p>Tap again to fire. Timing controls your aim; every shot spends precious ammo.</p></div><svg aria-hidden="true"><use href="#i-target"/></svg></article><article><span class="step-number">03</span><div><h3>Keep the streak</h3><p>Clear the round, build your combo, and chase a better score on the next throw.</p></div><svg aria-hidden="true"><use href="#i-bolt"/></svg></article></div>
-      <div class="score-strip"><p><strong>×8</strong><span>Maximum combo</span></p><p><strong>×2</strong><span>Bullseye bonus</span></p><p><strong>×2</strong><span>Offscreen trickshot bonus</span></p><span class="score-note">Precision pays.<br>Misses break the combo.</span></div>
-    </div></section>
-
-    <section class="arsenal-section wood-scene" id="arsenal" aria-labelledby="arsenal-title"><div class="section-inner">
-      <div class="section-heading heading-split"><div><p class="eyebrow">Ten poppers. Hundreds of personalities.</p><h2 id="arsenal-title">Pick your gun.<br><span>Make it yours.</span></h2></div><p>From Pocket Popper to Jumbo Popper, work through the arsenal and build a look you love. Select a gun, then try a different finish.</p></div>
-      <div class="arsenal-workbench"><figure class="selected-gun"><div class="gun-orbit" aria-hidden="true"></div><img id="arsenal-image" src="images/showcase/pistol_i_encore_singularity_sundae.webp" width="512" height="512" alt="Ion Popper with the Singularity Sundae skin" decoding="async"><figcaption><span id="skin-rarity">Mythic finish</span><strong id="skin-name">Singularity Sundae</strong></figcaption></figure><div class="arsenal-details"><p class="tiny-label">Your loadout</p><h3 id="gun-name">Ion Popper</h3><p id="gun-description">Charged with arcade energy.</p><div class="finish-heading"><span>Choose a finish</span><small>4 of 49 looks per gun</small></div><div class="finish-options" role="group" aria-label="Choose a gun finish"></div><p class="finish-note" id="finish-note">A collectible look from the current game.</p><ul class="arsenal-upgrades"><li><strong>Damage</strong><span>More power per shot</span></li><li><strong>Accuracy</strong><span>Tighter shot spread</span></li><li><strong>Magazine</strong><span>More shots per round</span></li></ul><p class="arsenal-small">Six upgrade levels per core stat. Add a laser sight after completing the core upgrades.</p></div></div>
-      <div class="gun-options" role="group" aria-label="Choose a progression gun"><button type="button" class="gun-option" data-gun="pistol_starter" aria-pressed="false"><img src="images/showcase/pistol_starter_encore_cotton_candy_cosmos.webp" width="512" height="512" alt="" loading="lazy"><span>Starter Popper</span></button><button type="button" class="gun-option" data-gun="pistol_2" aria-pressed="false"><img src="images/showcase/pistol_2_encore_celestial_keepsake.webp" width="512" height="512" alt="" loading="lazy"><span>Pocket Popper</span></button><button type="button" class="gun-option" data-gun="pistol_h" aria-pressed="false"><img src="images/showcase/pistol_h_encore_titan_aurora_core.webp" width="512" height="512" alt="" loading="lazy"><span>Heavy Popper</span></button><button type="button" class="gun-option" data-gun="pistol_a" aria-pressed="false"><img src="images/showcase/pistol_a_encore_aurora_atlas.webp" width="512" height="512" alt="" loading="lazy"><span>Classic A</span></button><button type="button" class="gun-option" data-gun="pistol_b" aria-pressed="false"><img src="images/showcase/pistol_b_encore_abyssal_carnival.webp" width="512" height="512" alt="" loading="lazy"><span>Burst Blue</span></button><button type="button" class="gun-option" data-gun="pistol_c" aria-pressed="false"><img src="images/showcase/pistol_c_encore_moonlit_mandrake.webp" width="512" height="512" alt="" loading="lazy"><span>Coral Compact</span></button><button type="button" class="gun-option" data-gun="pistol_d" aria-pressed="false"><img src="images/showcase/pistol_d_encore_eclipse_masquerade.webp" width="512" height="512" alt="" loading="lazy"><span>Deluxe Popper</span></button><button type="button" class="gun-option" data-gun="pistol_e" aria-pressed="false"><img src="images/showcase/pistol_e_encore_prismatic_rainforest.webp" width="512" height="512" alt="" loading="lazy"><span>Emerald Edge</span></button><button type="button" class="gun-option active" data-gun="pistol_i" aria-pressed="true"><img src="images/showcase/pistol_i_encore_singularity_sundae.webp" width="512" height="512" alt="" loading="lazy"><span>Ion Popper</span></button><button type="button" class="gun-option" data-gun="pistol_j" aria-pressed="false"><img src="images/showcase/pistol_j_encore_nebula_pachyderm.webp" width="512" height="512" alt="" loading="lazy"><span>Jumbo Popper</span></button></div>
-    </div></section>
-
-    <section class="boss-showcase" id="bosses" aria-labelledby="boss-title"><div class="warning-strip" aria-hidden="true"><span>Boss round</span><i>✦</i><span>Boss round</span><i>✦</i><span>Boss round</span><i>✦</i><span>Boss round</span></div><div class="section-inner">
-      <div class="section-heading heading-split"><div><p class="eyebrow">Every fifth level, meet your match</p><h2 id="boss-title">Big faces.<br><span>Bigger trouble.</span></h2></div><p>Fight through three stages of changing target patterns. Beat the boss and unlock its signature shot trail. Meet eight of the current build’s 33 characters.</p></div>
-      <div class="boss-grid"><article class="boss-card rarity-epic"><div class="boss-portrait"><img src="images/showcase/boss-dragon_driftwood.webp" width="800" height="800" alt="Dragon Driftwood wooden boss character" loading="lazy" decoding="async"></div><p class="rarity-label">Epic</p><h3>Dragon Driftwood</h3></article><article class="boss-card rarity-mythic"><div class="boss-portrait"><img src="images/showcase/boss-octavius_oak.webp" width="800" height="800" alt="Octavius Oak wooden boss character" loading="lazy" decoding="async"></div><p class="rarity-label">Mythic</p><h3>Octavius Oak</h3></article><article class="boss-card rarity-mythic"><div class="boss-portrait"><img src="images/showcase/boss-emperor_popwood.webp" width="800" height="800" alt="Emperor Popwood wooden boss character" loading="lazy" decoding="async"></div><p class="rarity-label">Mythic</p><h3>Emperor Popwood</h3></article><article class="boss-card rarity-legendary"><div class="boss-portrait"><img src="images/showcase/boss-admiral_anchorbeard.webp" width="800" height="800" alt="Admiral Anchorbeard wooden boss character" loading="lazy" decoding="async"></div><p class="rarity-label">Legendary</p><h3>Admiral Anchorbeard</h3></article><article class="boss-card rarity-epic"><div class="boss-portrait"><img src="images/showcase/boss-king_knottingham.webp" width="800" height="800" alt="King Knottingham wooden boss character" loading="lazy" decoding="async"></div><p class="rarity-label">Epic</p><h3>King Knottingham</h3></article><article class="boss-card rarity-epic"><div class="boss-portrait"><img src="images/showcase/boss-jolly_jack_in_the_box.webp" width="800" height="800" alt="Jolly Jack-in-the-Box wooden boss character" loading="lazy" decoding="async"></div><p class="rarity-label">Epic</p><h3>Jolly Jack-in-the-Box</h3></article><article class="boss-card rarity-legendary"><div class="boss-portrait"><img src="images/showcase/boss-professor_geargrain.webp" width="800" height="800" alt="Professor Geargrain wooden boss character" loading="lazy" decoding="async"></div><p class="rarity-label">Legendary</p><h3>Professor Geargrain</h3></article><article class="boss-card rarity-legendary"><div class="boss-portrait"><img src="images/showcase/boss-the_grand_totem.webp" width="800" height="800" alt="The Grand Totem wooden boss character" loading="lazy" decoding="async"></div><p class="rarity-label">Legendary</p><h3>The Grand Totem</h3></article></div>
-      <div class="boss-footnote"><span><strong>3</strong> stages per encounter</span><span><strong>5</strong> levels between boss rounds</span><a class="text-link watch-gameplay" href="#gameplay-video">See them in action <svg aria-hidden="true"><use href="#i-play"/></svg></a></div>
-    </div></section>
-
-    <section class="world-section dark-wood" id="worlds" aria-labelledby="world-title"><div class="section-inner"><div class="section-heading heading-split"><div><p class="eyebrow">Take the scenic route</p><h2 id="world-title">New scenery.<br><span>Fresh chaos.</span></h2></div><p>From warm timber to icy blue and molten orange, later levels bring a different mood. These are real runs with six different guns and skins.</p></div><div class="world-grid"><figure class="world-card"><a class="gallery-link " href="images/captured/world-crystal.webp" data-caption="Ice &amp; crystal — Celestial Cyberwing · Ion Popper. Crystal Cavern props. Developer-selected start at level 51." aria-label="Enlarge: Ice &amp; crystal gameplay"><img src="images/captured/world-crystal.webp" width="720" height="1280" alt="Ice &amp; crystal gameplay" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span class="world-level">Level 51+</span><h3>Ice & crystal</h3><p>Celestial Cyberwing · Ion Popper</p><small>Crystal Cavern props</small></figcaption></figure><figure class="world-card"><a class="gallery-link " href="images/captured/world-forest.webp" data-caption="Into the green — Prismatic Rainforest · Emerald Edge. Garden Grove props. Developer-selected start at level 36." aria-label="Enlarge: Into the green gameplay"><img src="images/captured/world-forest.webp" width="720" height="1280" alt="Into the green gameplay" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span class="world-level">Level 36+</span><h3>Into the green</h3><p>Prismatic Rainforest · Emerald Edge</p><small>Garden Grove props</small></figcaption></figure><figure class="world-card"><a class="gallery-link " href="images/captured/world-lava.webp" data-caption="Turn up the heat — Titan Aurora Core · Heavy Popper. Candy props. Developer-selected start at level 101." aria-label="Enlarge: Turn up the heat gameplay"><img src="images/captured/world-lava.webp" width="720" height="1280" alt="Turn up the heat gameplay" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span class="world-level">Level 101+</span><h3>Turn up the heat</h3><p>Titan Aurora Core · Heavy Popper</p><small>Candy props</small></figcaption></figure><figure class="world-card"><a class="gallery-link " href="images/captured/world-storm.webp" data-caption="A little space chaos — Art Deco · Classic A. Space Toys props. Developer-selected start at level 71." aria-label="Enlarge: A little space chaos gameplay"><img src="images/captured/world-storm.webp" width="720" height="1280" alt="A little space chaos gameplay" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span class="world-level">Level 71+</span><h3>A little space chaos</h3><p>Art Deco · Classic A</p><small>Space Toys props</small></figcaption></figure><figure class="world-card"><a class="gallery-link " href="images/captured/world-pirate.webp" data-caption="A pocket full of treasure — Celestial Keepsake · Pocket Popper. Pirate Props. Developer-selected start at level 21." aria-label="Enlarge: A pocket full of treasure gameplay"><img src="images/captured/world-pirate.webp" width="720" height="1280" alt="A pocket full of treasure gameplay" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span class="world-level">Level 21+</span><h3>A pocket full of treasure</h3><p>Celestial Keepsake · Pocket Popper</p><small>Pirate Props</small></figcaption></figure><figure class="world-card"><a class="gallery-link " href="images/captured/world-fruit.webp" data-caption="Freshly squeezed — Eclipse Masquerade · Deluxe Popper. Fruit props. Developer-selected start at level 12." aria-label="Enlarge: Freshly squeezed gameplay"><img src="images/captured/world-fruit.webp" width="720" height="1280" alt="Freshly squeezed gameplay" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span class="world-level">Level 12+</span><h3>Freshly squeezed</h3><p>Eclipse Masquerade · Deluxe Popper</p><small>Fruit props</small></figcaption></figure></div><p class="capture-note">Captured in the current build using developer-selected levels and loadouts.</p></div></section>
-
-    <section class="target-section" id="targets" aria-labelledby="target-title">
-      <div class="target-cloud" aria-hidden="true"></div>
-      <div class="section-inner">
-        <div class="section-heading target-heading"><p class="eyebrow">More than a bullseye</p><h2 id="target-title">So many things.<br><span>So much pop.</span></h2><p class="target-intro">Splat fruit, shatter pottery, pop balloons, and send toys flying. Sixteen themed prop families add their own models, breakup effects, and personality to the rounds.</p></div>
-        <div class="target-workbench">
-          <div class="target-display"><div class="target-orbit" aria-hidden="true"></div><p class="tiny-label" id="theme-name">Fruit</p><div class="prop-lineup" aria-live="polite"><figure style="--prop-index:0"><img src="images/showcase/prop-fruit-redstationary.webp" width="400" height="400" alt="Apple target model" loading="lazy"><figcaption>Apple</figcaption></figure><figure style="--prop-index:1"><img src="images/showcase/prop-fruit-bluesmall.webp" width="400" height="400" alt="Blueberry target model" loading="lazy"><figcaption>Blueberry</figcaption></figure><figure style="--prop-index:2"><img src="images/showcase/prop-fruit-purplelinear.webp" width="400" height="400" alt="Grapes target model" loading="lazy"><figcaption>Grapes</figcaption></figure></div></div>
-          <p class="target-selector-label"><span aria-hidden="true">✦</span> Pick your next target <span aria-hidden="true">✦</span></p>
-          <div class="theme-options" role="group" aria-label="Choose a prop family"><button type="button" data-theme="0" aria-pressed="true" class="theme-option"><img src="images/showcase/prop-fruit-redstationary.webp" width="400" height="400" alt="" loading="lazy"><span>Fruit</span></button><button type="button" data-theme="1" aria-pressed="false" class="theme-option"><img src="images/showcase/prop-candy-redstationary.webp" width="400" height="400" alt="" loading="lazy"><span>Candy</span></button><button type="button" data-theme="2" aria-pressed="false" class="theme-option"><img src="images/showcase/prop-jars-redstationary.webp" width="400" height="400" alt="" loading="lazy"><span>Jars</span></button><button type="button" data-theme="3" aria-pressed="false" class="theme-option"><img src="images/showcase/prop-balloons-redstationary.webp" width="400" height="400" alt="" loading="lazy"><span>Balloons</span></button><button type="button" data-theme="4" aria-pressed="false" class="theme-option"><img src="images/showcase/prop-bottles-redstationary.webp" width="400" height="400" alt="" loading="lazy"><span>Bottles</span></button><button type="button" data-theme="5" aria-pressed="false" class="theme-option"><img src="images/showcase/prop-vegetables-redstationary.webp" width="400" height="400" alt="" loading="lazy"><span>Vegetables</span></button><button type="button" data-theme="6" aria-pressed="false" class="theme-option"><img src="images/showcase/prop-toybox-redstationary.webp" width="400" height="400" alt="" loading="lazy"><span>Toy Box</span></button><button type="button" data-theme="7" aria-pressed="false" class="theme-option"><img src="images/showcase/prop-sportsgear-redstationary.webp" width="400" height="400" alt="" loading="lazy"><span>Sports Gear</span></button><button type="button" data-theme="8" aria-pressed="false" class="theme-option"><img src="images/showcase/prop-snackshack-redstationary.webp" width="400" height="400" alt="" loading="lazy"><span>Snack Shack</span></button><button type="button" data-theme="9" aria-pressed="false" class="theme-option"><img src="images/showcase/prop-seasidefinds-redstationary.webp" width="400" height="400" alt="" loading="lazy"><span>Seaside Finds</span></button><button type="button" data-theme="10" aria-pressed="false" class="theme-option"><img src="images/showcase/prop-crystalcavern-redstationary.webp" width="400" height="400" alt="" loading="lazy"><span>Crystal Cavern</span></button><button type="button" data-theme="11" aria-pressed="false" class="theme-option"><img src="images/showcase/prop-gardengrove-redstationary.webp" width="400" height="400" alt="" loading="lazy"><span>Garden Grove</span></button><button type="button" data-theme="12" aria-pressed="false" class="theme-option"><img src="images/showcase/prop-spacetoys-redstationary.webp" width="400" height="400" alt="" loading="lazy"><span>Space Toys</span></button><button type="button" data-theme="13" aria-pressed="false" class="theme-option"><img src="images/showcase/prop-pirateprops-redstationary.webp" width="400" height="400" alt="" loading="lazy"><span>Pirate Props</span></button><button type="button" data-theme="14" aria-pressed="false" class="theme-option"><img src="images/showcase/prop-musicshop-redstationary.webp" width="400" height="400" alt="" loading="lazy"><span>Music Shop</span></button><button type="button" data-theme="15" aria-pressed="false" class="theme-option"><img src="images/showcase/prop-bathtime-redstationary.webp" width="400" height="400" alt="" loading="lazy"><span>Bath Time</span></button></div>
-          <p class="target-credit">16 prop families · Original models from the game</p>
+    <section class="hero" id="overview" aria-label="Gun Pop">
+      <picture>
+        <source media="(max-width: 700px)" srcset="images/arcade/header-phone.webp">
+        <img class="splash" src="images/arcade/header.webp" width="1881" height="836" alt="" fetchpriority="high">
+      </picture>
+      <div class="shimmer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="intro">
+        <h1><span class="shine" aria-hidden="true"></span><img src="images/game/logo.webp" alt="Gun Pop" width="1100" height="921" fetchpriority="high"></h1>
+        <p class="slogan"><span>Tap.</span> <span>Flip.</span> <em>Pop!</em></p>
+        <div class="actions">
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.qubicode.gunpop" aria-label="Get Gun Pop on Google Play">
+            <svg viewBox="0 0 34 38" aria-hidden="true">
+              <path fill="#00d1ff" d="M2 1.8Q1 2.4 1 4v30q0 1.6 1 2.2L19 19Z"/>
+              <path fill="#00ef92" d="M2 1.8Q3 .8 5 2l20 11-6 6Z"/>
+              <path fill="#ffcc25" d="M19 19l6-6 7 4q2.5 2 0 4l-7 4Z"/>
+              <path fill="#ff3d57" d="M2 36.2q1 1 3-.2l20-11-6-6Z"/>
+            </svg>
+            <span><small>Get it on</small>Google Play</span>
+          </a>
+          <button class="key red" data-watch aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> Watch trailer</button>
         </div>
       </div>
     </section>
 
-    <section class="progression-section wood-scene" aria-labelledby="progression-title"><div class="section-inner"><div class="section-heading heading-split"><div><p class="eyebrow">A reason for one more round</p><h2 id="progression-title">Pop. Collect.<br><span>Come back stronger.</span></h2></div><p>Turn the rewards from your runs into the next gun, an upgraded favorite, or a new look. Boss trails give each victory something to show for it.</p></div><div class="progression-grid">
-      <article><a class="gallery-link " href="images/captured/guns.webp" data-caption="The gun collection and upgrades — current game UI." aria-label="Enlarge: Gun selection and upgrade screen"><img src="images/captured/guns.webp" width="720" height="1280" alt="Gun selection and upgrade screen" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><span class="step-number">01</span><h3>Build your arsenal</h3><p>Earn coins, unlock progression guns, and upgrade damage, accuracy, and magazine size.</p></article>
-      <article><a class="gallery-link " href="images/captured/skins.webp" data-caption="The skin collection — current game UI." aria-label="Enlarge: Gun skin collection screen"><img src="images/captured/skins.webp" width="720" height="1280" alt="Gun skin collection screen" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><span class="step-number">02</span><h3>Find your finish</h3><p>Browse patterned, metallic, and animated looks. Pair your favorite finish with a different gun.</p></article>
-      <article><a class="gallery-link " href="images/captured/trails.webp" data-caption="The trail collection — current game UI." aria-label="Enlarge: Shot trail collection screen"><img src="images/captured/trails.webp" width="720" height="1280" alt="Shot trail collection screen" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><span class="step-number">03</span><h3>Leave your mark</h3><p>Equip colorful shot trails, including character-inspired rewards earned by defeating bosses.</p></article>
-    </div></div></section>
+    <div class="steps">
+      <ol class="wrap">
+        <li>
+          <svg class="hand" viewBox="0 0 100 100" aria-hidden="true">
+            <g stroke="#271427" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+              <g fill="#ffd537"><path d="M37 18 35 3l9 1-3 14ZM54 23l10-15 6 8-14 10ZM22 23 8 15 6 23l16 5Z"/></g>
+              <path d="M44 94C31 90 18 76 9 60c-4-9 5-15 12-10l11 9V32c0-11 15-12 16-2v16c1-8 13-9 15 0 4-6 14-4 14 4 6-4 13-1 13 7v9c0 18-11 30-28 30Z" fill="#fffae9"/>
+              <path d="M48 46v8m15-8v10m14-6v8M32 59l3 5"/>
+              <path fill="#d3d5ee" stroke="none" d="M12 58c13 16 24 24 44 24 15 0 28-8 31-20q1 30-25 31H45Q29 88 12 58"/>
+            </g>
+          </svg>
+          <span>Tap to <em>flip</em></span>
+        </li>
+        <li><img src="images/arcade/bullseye.svg" alt="" width="90" height="90"><span>Pop <em>targets</em></span></li>
+        <li><img src="images/arcade/trophy.webp" alt="" width="90" height="90"><span>Beat your <em>best</em></span></li>
+      </ol>
+    </div>
 
-    <section class="workshop-section" id="workshop" aria-labelledby="workshop-title"><div class="section-inner workshop-layout"><div class="crate-art"><div class="crate-halo" aria-hidden="true"></div><div class="crate-aura" aria-hidden="true"></div><div class="crate-orbit" aria-hidden="true"></div><div class="crate-sparkles" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div><div class="crate-bob"><button class="crate-button" type="button" aria-label="Make the reward crate pop"><img src="images/game/free-crate.webp" width="1000" height="968" alt="Gun Pop’s blue and gold reward crate" loading="lazy" decoding="async"></button></div><div class="crate-particles" aria-hidden="true"></div><p class="crate-hint"><span aria-hidden="true">✦</span> Go on. Give it a tap.</p></div><div class="workshop-copy"><p class="eyebrow">A little surprise between rounds</p><h2 id="workshop-title">Good shots.<br><span>Great goodies.</span></h2><p class="section-description">Open a crate in the workshop to discover coins, gun skins, and upgrade tokens. There’s always another look or upgrade to work toward.</p><ul class="loot-list" aria-label="Workshop rewards"><li><span aria-hidden="true">✦</span> Coins</li><li><span aria-hidden="true">✦</span> Gun skins</li><li><span aria-hidden="true">✦</span> Upgrade tokens</li></ul><a class="game-button blue-button gallery-link" href="images/captured/workshop.webp" data-caption="The workshop — current game UI." aria-label="View the workshop screenshot">Inside the workshop <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></section>
+    <section class="paper reveal" id="gameplay" aria-labelledby="gameplay-title">
+      <div class="wrap split">
+        <div class="reel">
+          <div class="burst" aria-hidden="true"></div>
+          <svg class="tails" aria-hidden="true" viewBox="0 0 500 500">
+            <g fill="none" stroke="#e87814" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 14">
+              <path d="M294 116Q468 12 452 119Q444 155 344 200"/>
+              <path d="M172 322C63 353 -14 465 174 394"/>
+            </g>
+            <g transform="translate(437 81) rotate(16)"><use href="#prize" x="-35" y="-35" width="70" height="70"/></g>
+            <g transform="translate(78 397) rotate(-23)"><use href="#prize" x="-27" y="-27" width="54" height="54"/></g>
+          </svg>
+          <button id="gameplay-video" data-watch aria-haspopup="dialog" aria-label="Watch gameplay with sound">
+            <video muted loop playsinline preload="none" width="360" height="640" tabindex="-1"
+              poster="images/arcade/first-shot.webp" aria-hidden="true" data-preview="media/quick-cuts.mp4"></video>
+            <span class="key red"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+          </button>
+          <div class="flourish" aria-hidden="true">
+            <i class="twinkle"></i>
+            <svg viewBox="0 0 160 110"><path pathLength="1" d="M5 8Q55 98 144 72M115 48 150 69 126 102"/></svg>
+          </div>
+        </div>
+        <div class="copy">
+          <p class="kicker">Gameplay</p>
+          <h2 id="gameplay-title">One tap.<br><em>Big chaos.</em></h2>
+          <p>Tap to send your gun spinning. When the barrel lines up, tap again to fire. Missed your moment? Catch it on the next flip.</p>
+          <button class="key red" data-watch aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> Watch gameplay</button>
+        </div>
+      </div>
+    </section>
 
-    <section class="gallery-section dark-wood" id="gallery" aria-labelledby="gallery-title"><div class="section-inner"><div class="section-heading heading-split"><div><p class="eyebrow">The game, up close</p><h2 id="gallery-title">A few more<br><span>good shots.</span></h2></div><div class="gallery-navigation"><p>Gameplay, boss fights, and collection screens.<br>Drifting right. Open any image for a closer look.</p><div><button class="gallery-scroll" type="button" data-direction="-1" aria-label="Scroll screenshots left">←</button><button class="gallery-scroll gallery-motion" data-motion-toggle type="button" aria-label="Pause animations" aria-pressed="false" title="Pause animations"><svg class="motion-icon" viewBox="0 0 20 20" aria-hidden="true"><path class="pause-symbol" d="M6 4v12M14 4v12"/><path class="play-symbol" d="m6 3 10 7-10 7Z"/></svg></button><button class="gallery-scroll" type="button" data-direction="1" aria-label="Scroll screenshots right">→</button></div></div></div></div><div class="gallery-track" id="gallery-track" tabindex="0" role="region" aria-label="Gun Pop screenshot gallery"><figure><a class="gallery-link " href="images/captured/world-crystal.webp" data-caption="Crystal Cavern · Ion Popper — captured in the current Unity build." aria-label="Enlarge: Crystal Cavern · Ion Popper"><img src="images/captured/world-crystal.webp" width="720" height="1280" alt="Crystal Cavern · Ion Popper" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span>01</span>Crystal Cavern · Ion Popper</figcaption></figure><figure><a class="gallery-link " href="images/captured/boss-dragon.webp" data-caption="Dragon Driftwood · Boss encounter — captured in the current Unity build." aria-label="Enlarge: Dragon Driftwood · Boss encounter"><img src="images/captured/boss-dragon.webp" width="720" height="1280" alt="Dragon Driftwood · Boss encounter" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span>02</span>Dragon Driftwood · Boss encounter</figcaption></figure><figure><a class="gallery-link " href="images/captured/world-forest.webp" data-caption="Garden Grove · Emerald Edge — captured in the current Unity build." aria-label="Enlarge: Garden Grove · Emerald Edge"><img src="images/captured/world-forest.webp" width="720" height="1280" alt="Garden Grove · Emerald Edge" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span>03</span>Garden Grove · Emerald Edge</figcaption></figure><figure><a class="gallery-link " href="images/captured/world-lava.webp" data-caption="Candy · Heavy Popper — captured in the current Unity build." aria-label="Enlarge: Candy · Heavy Popper"><img src="images/captured/world-lava.webp" width="720" height="1280" alt="Candy · Heavy Popper" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span>04</span>Candy · Heavy Popper</figcaption></figure><figure><a class="gallery-link " href="images/captured/boss-emperor.webp" data-caption="Emperor Popwood · Boss encounter — captured in the current Unity build." aria-label="Enlarge: Emperor Popwood · Boss encounter"><img src="images/captured/boss-emperor.webp" width="720" height="1280" alt="Emperor Popwood · Boss encounter" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span>05</span>Emperor Popwood · Boss encounter</figcaption></figure><figure><a class="gallery-link " href="images/captured/world-storm.webp" data-caption="Space Toys · Classic A — captured in the current Unity build." aria-label="Enlarge: Space Toys · Classic A"><img src="images/captured/world-storm.webp" width="720" height="1280" alt="Space Toys · Classic A" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span>06</span>Space Toys · Classic A</figcaption></figure><figure><a class="gallery-link " href="images/captured/world-pirate.webp" data-caption="Pirate Props · Pocket Popper — captured in the current Unity build." aria-label="Enlarge: Pirate Props · Pocket Popper"><img src="images/captured/world-pirate.webp" width="720" height="1280" alt="Pirate Props · Pocket Popper" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span>07</span>Pirate Props · Pocket Popper</figcaption></figure><figure><a class="gallery-link " href="images/captured/boss-octavius.webp" data-caption="Octavius Oak · Boss encounter — captured in the current Unity build." aria-label="Enlarge: Octavius Oak · Boss encounter"><img src="images/captured/boss-octavius.webp" width="720" height="1280" alt="Octavius Oak · Boss encounter" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span>08</span>Octavius Oak · Boss encounter</figcaption></figure><figure><a class="gallery-link " href="images/captured/world-fruit.webp" data-caption="Fruit · Deluxe Popper — captured in the current Unity build." aria-label="Enlarge: Fruit · Deluxe Popper"><img src="images/captured/world-fruit.webp" width="720" height="1280" alt="Fruit · Deluxe Popper" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span>09</span>Fruit · Deluxe Popper</figcaption></figure><figure><a class="gallery-link " href="images/captured/guns.webp" data-caption="The gun collection and upgrades — captured in the current Unity build." aria-label="Enlarge: The gun collection and upgrades"><img src="images/captured/guns.webp" width="720" height="1280" alt="The gun collection and upgrades" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span>10</span>The gun collection and upgrades</figcaption></figure><figure><a class="gallery-link " href="images/captured/skins.webp" data-caption="The skin collection — captured in the current Unity build." aria-label="Enlarge: The skin collection"><img src="images/captured/skins.webp" width="720" height="1280" alt="The skin collection" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span>11</span>The skin collection</figcaption></figure><figure><a class="gallery-link " href="images/captured/trails.webp" data-caption="The trail collection — captured in the current Unity build." aria-label="Enlarge: The trail collection"><img src="images/captured/trails.webp" width="720" height="1280" alt="The trail collection" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span>12</span>The trail collection</figcaption></figure><figure><a class="gallery-link " href="images/captured/workshop.webp" data-caption="The workshop — captured in the current Unity build." aria-label="Enlarge: The workshop"><img src="images/captured/workshop.webp" width="720" height="1280" alt="The workshop" loading="lazy" decoding="async"><span class="enlarge-icon" aria-hidden="true">↗</span></a><figcaption><span>13</span>The workshop</figcaption></figure></div></section>
+    <section class="midnight reveal" id="trick-shot" aria-labelledby="shot-title">
+      <svg class="garland" viewBox="0 0 1400 70" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20 1q180 91 360 0q180 91 360 0q180 91 360 0q180 91 360 0" fill="none" stroke="#041431" stroke-width="6"/>
+      </svg>
+      <div class="wrap split">
+        <div class="copy">
+          <p class="kicker">Try it here</p>
+          <h2 id="shot-title">Time your<br><em>shot!</em></h2>
+          <p id="shot-rules">Tap when the dots turn gold. Hit two in a row, then pop the gold star to light up the booth!</p>
+          <div class="score">
+            <span>Streak <b id="streak">0</b></span>
+            <div class="stars" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="record">Best <b id="best">0</b></span>
+          </div>
+        </div>
+        <div class="booth">
+          <button class="lane" aria-label="Take a trick shot" aria-describedby="shot-rules shot-status">
+            <svg viewBox="0 0 560 448" aria-hidden="true" class="playfield">
+              <defs>
+                <linearGradient id="steel" x2="1" y2=".1">
+                  <stop stop-color="#8197b6"/><stop offset=".18" stop-color="#fff"/>
+                  <stop offset=".48" stop-color="#cee3ff"/><stop offset=".49" stop-color="#889cbe"/>
+                  <stop offset=".88" stop-color="#e7f2ff"/><stop offset="1" stop-color="#a1b5d1"/>
+                </linearGradient>
+                <linearGradient id="brass" x2="0" y2="1">
+                  <stop stop-color="#fff6a6"/><stop offset=".35" stop-color="#ffc400"/>
+                  <stop offset=".52" stop-color="#e77800"/><stop offset="1" stop-color="#ffbf35"/>
+                </linearGradient>
+                <linearGradient id="grip" x2=".2" y2="1">
+                  <stop stop-color="#556889"/><stop offset=".64" stop-color="#263952"/><stop offset="1" stop-color="#0e162a"/>
+                </linearGradient>
+                <g id="pin" stroke="#35172b" stroke-width="2.5">
+                  <circle r="6" fill="url(#brass)"/><path d="M-2 2 2-2"/>
+                </g>
+                <g id="rail">
+                  <rect x="37" y="188" width="486" height="20" rx="10" stroke="#140f25" stroke-width="4" fill="url(#brass)"/>
+                  <rect x="55" y="194" width="450" height="9" rx="5" fill="#34152a"/>
+                  <path d="M62 200H498" stroke="#a74625" stroke-width="2"/>
+                  <use href="#pin" x="48" y="198"/><use href="#pin" x="512" y="198"/>
+                </g>
+                <image id="regular-target" href="images/arcade/bullseye.svg" x="-55" y="-53" width="110" height="110"/>
+                <g id="star-target">
+                  <use href="#regular-target"/>
+                  <circle cy="-1" r="44" stroke="#7b350e" stroke-width="3" fill="url(#brass)"/>
+                  <circle cy="-1" r="35" stroke="#fff2a5" stroke-width="4" fill="#122d60"/>
+                  <use href="#prize" x="-32" y="-34" width="64" height="64"/>
+                  <path fill="#fffed1" d="M-25-47l3 9 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
+                </g>
+                <path id="dot-line" d="M0-95V-240" stroke-dasharray=".1 14" stroke-linecap="round"/>
+                <clipPath id="sky"><path d="M37 62H523V395H37Z"/></clipPath>
+              </defs>
+              <use href="#rail"/>
+              <g class="bull" transform="translate(280 128)">
+                <rect x="-24" y="57" width="48" height="25" rx="9" fill="url(#brass)" stroke="#251529" stroke-width="4"/>
+                <use href="#pin" x="-14" y="70"/><use href="#pin" x="14" y="70"/>
+                <g class="plate">
+                  <path d="M-10 66V21h20v45Z" fill="#bd5519" stroke="#391929" stroke-width="4"/>
+                  <path d="M-5 41V62" stroke="#ffba59" stroke-width="5"/>
+                  <g class="halo">
+                    <circle r="56" fill="none" stroke="#fff9a3" stroke-width="5"/>
+                    <path d="M66 0 82-10 82 10Z M-66 0-82-10-82 10Z" fill="#ffe348" stroke="#44222a" stroke-width="3" stroke-linejoin="round"/>
+                  </g>
+                  <use class="face" href="#regular-target"/>
+                </g>
+              </g>
+              <g clip-path="url(#sky)">
+                <g class="debris"></g>
+                <g class="aim" transform="translate(280 307)">
+                  <g class="guide">
+                    <use href="#dot-line" stroke="#072654" stroke-opacity=".48" stroke-width="10"/>
+                    <use href="#dot-line" stroke="currentColor" stroke-width="6.5"/>
+                  </g>
+                  <g class="pistol" stroke="#091530" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M8-58H37Q49-58 49-46V-21Q49-8 39-8H6" fill="none" stroke-width="12"/>
+                    <path d="M8-58H37Q49-58 49-46V-21Q49-8 39-8H6" fill="none" stroke="url(#steel)" stroke-width="5"/>
+                    <path d="M14-39Q31-34 34-48Q38-27 17-28Z" fill="url(#brass)" stroke-width="3"/>
+                    <path d="M11-24 34-19 76-5 66 40 22 24Q14 19 5 23L-6 10V-27Z" fill="url(#steel)"/>
+                    <path d="M22-15 72 0 64 36 18 20 12 11 15-9Z" fill="url(#grip)" stroke-width="4"/>
+                    <path d="M30-6 60 3M26 0 56 10M29 9 54 17" stroke="#788cac" stroke-width="3"/>
+                    <path d="M70-7 80-4 69 44 58 40Z" fill="url(#brass)" stroke-width="4"/>
+                    <path d="M-12-85H12V-68H-12Z" fill="#7486a4"/>
+                    <path d="M-19-74h-8v13h9M-19 1h-8v16h11" fill="#ffb823" stroke-width="4"/>
+                    <path d="M-18-74H17V15L9 28h-21l-6-10Z" fill="url(#steel)"/>
+                    <path d="M-11-67V12M4-67h6" stroke="#fff" stroke-width="4"/>
+                    <path d="M3-53h9M3-45h9M3-37h9" stroke="#495c81" stroke-width="3.5"/>
+                    <circle cy="6" r="10" fill="url(#brass)" stroke-width="3"/>
+                    <circle cy="5" r="3" fill="#ffffbf" stroke="none"/>
+                  </g>
+                </g>
+                <g class="fx"></g>
+              </g>
+              <g class="bulbs"></g>
+            </svg>
+            <span class="impact" aria-hidden="true"></span>
+            <span class="key red">Tap to shoot</span>
+          </button>
+          <span id="shot-status" class="sr" role="status">Get three hits in a row.</span>
+        </div>
+      </div>
+    </section>
 
-    <section class="overview-section wood-scene" id="overview" aria-labelledby="overview-title"><div class="section-inner overview-layout"><div><p class="eyebrow">For a closer look at the project</p><h2 id="overview-title">Gun Pop<br><span>at a glance.</span></h2><p class="section-description">A portrait arcade game built around the skill of a well-timed shot, the satisfaction of breaking things, and a growing collection of guns and cosmetics.</p><a class="game-button green-button publisher-contact" href="mailto:qubicode.team@gmail.com?subject=Gun%20Pop%20publishing%20enquiry">Discuss Gun Pop <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><p class="contact-note">Publishing enquiries · <a href="mailto:qubicode.team@gmail.com">qubicode.team@gmail.com</a></p></div><dl class="project-facts"><div><dt>Developer</dt><dd>Qubicode</dd></div><div><dt>Genre</dt><dd>Timing-based arcade shooter</dd></div><div><dt>Target platforms</dt><dd>iOS &amp; Android</dd></div><div><dt>Format</dt><dd>Portrait · One-tap controls</dd></div><div><dt>Core loop</dt><dd>Launch → clear targets → collect → upgrade</dd></div><div><dt>Progression</dt><dd>Target rounds, three-stage boss encounters, and cosmetic rewards</dd></div><div><dt>Engine</dt><dd>Unity</dd></div><div><dt>Release status</dt><dd>Seeking publisher</dd></div></dl></div></section>
+    <section class="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <img loading="lazy" class="app" src="images/arcade/app-icon.webp" alt="" width="140" height="140">
+        <div><h2 id="download-title">Ready to <em>pop?</em></h2><p>Free on Android. Play offline, too.</p></div>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.qubicode.gunpop" aria-label="Get Gun Pop on Google Play">
+            <svg viewBox="0 0 34 38" aria-hidden="true">
+              <path fill="#00d1ff" d="M2 1.8Q1 2.4 1 4v30q0 1.6 1 2.2L19 19Z"/>
+              <path fill="#00ef92" d="M2 1.8Q3 .8 5 2l20 11-6 6Z"/>
+              <path fill="#ffcc25" d="M19 19l6-6 7 4q2.5 2 0 4l-7 4Z"/>
+              <path fill="#ff3d57" d="M2 36.2q1 1 3-.2l20-11-6-6Z"/>
+            </svg>
+            <span><small>Get it on</small>Google Play</span>
+          </a>
+      </div>
+    </section>
   </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="../../index.html#home" aria-label="Qubicode home"><img src="images/arcade/cube.webp" width="46" height="46" alt="">Qubicode</a>
+      <a href="../../index.html#games">More games</a>
+      <a href="privacy/index.html">Privacy policy</a>
+      <a href="mailto:qubicode.team@gmail.com">Support</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
 
-  <footer class="site-footer"><div class="section-inner"><a class="studio-link" href="../../index.html#home" aria-label="Qubicode studio home"><svg aria-hidden="true"><use href="#i-cube"/></svg><span>Qubicode<small>Independent games. Big ideas.</small></span></a><span>© <span id="year">2026</span> Qubicode</span><a href="privacy/index.html">Privacy Policy</a><a href="#top">Back to top ↑</a></div></footer>
-  <button class="motion-toggle" data-motion-toggle type="button" aria-pressed="false" hidden><svg class="motion-icon" viewBox="0 0 20 20" aria-hidden="true"><path class="pause-symbol" d="M6 4v12M14 4v12"/><path class="play-symbol" d="m6 3 10 7-10 7Z"/></svg><span>Pause motion</span></button>
-  <dialog class="lightbox" aria-labelledby="lightbox-caption"><div class="lightbox-toolbar"><p id="lightbox-counter"></p><button class="lightbox-close" type="button" aria-label="Close screenshot" autofocus>×</button></div><button class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous screenshot">←</button><figure><img class="lightbox-image" width="540" height="960" alt=""><figcaption id="lightbox-caption" aria-live="polite"></figcaption></figure><button class="lightbox-arrow lightbox-next" type="button" aria-label="Next screenshot">→</button></dialog>
+  <dialog id="trailer" aria-label="Gun Pop gameplay trailer">
+    <button class="arrow exit" aria-label="Close trailer" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <video poster="images/arcade/first-shot.webp" controls playsinline preload="none" width="720" height="1280" aria-label="Gun Pop gameplay across five stages with sound effects">
+      <source src="media/gun-pop-arcade.mp4" type="video/mp4">
+      <a href="media/gun-pop-arcade.mp4">View the gameplay video</a>
+    </video>
+  </dialog>
 </body>
 </html>
